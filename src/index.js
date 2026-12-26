@@ -40,7 +40,7 @@ export default {
       const pub = Object.fromEntries(
         publicConfig.targets.map((t) => t.id).filter((id) => state[id]).map((id) => [id, state[id]]),
       );
-      return Response.json(pub);
+      return Response.json(pub, { headers: { 'Access-Control-Allow-Origin': '*' } });
     }
     return new Response('status: see /api/status', { headers: { 'Content-Type': 'text/plain' } });
   },

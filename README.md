@@ -33,3 +33,18 @@ npx wrangler secret put PRIVATE_TARGETS_JSON
 ```
 
 Design/acceptance tracking: wishboards/wishboard#805.
+
+## Relationship to the other repositories
+
+- **wishboards/wishboard** — the app being monitored; #805 tracks design
+  and acceptance. No code dependency in either direction.
+- **wishboards/wishboards.app** — the public website. Its themed status
+  dashboard is a pure consumer of this repo's public `/api/status` JSON
+  (CORS-open, public targets only). No shared code, no build-time
+  dependency: if this monitor is down, the dashboard shows "status
+  unavailable" and the site is otherwise unaffected; if the site is
+  down, this monitor is how we find out.
+- **Private deployments** (e.g. an ephemeral personal instance) are
+  monitored only via the `PRIVATE_TARGETS_JSON` secret and alert only
+  via `DISCORD_WEBHOOK_URL`; they never appear in this repo or the
+  public JSON.
