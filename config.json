@@ -1,0 +1,9 @@
+{
+  "targets": [
+    { "id": "wishboards-app", "url": "https://wishboards.app/", "bodyIncludes": "Wishboard" },
+    { "id": "demo", "url": "https://demo.wishboards.app/" },
+    { "id": "conference", "url": "https://conference.wishboards.app/" },
+    { "id": "ai", "url": "https://ai.wishboards.app/" },
+    { "id": "docs", "url": "https://wishboards.github.io/wishboard/" }
+  ]
+}

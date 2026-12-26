@@ -1,0 +1,16 @@
+name = "wishboards-status"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "926a19032df04e8684846c7d2734f7b4"
+
+# Secrets (never committed; set with `wrangler secret put`):
+#   DISCORD_WEBHOOK_URL   - alert destination
+#   PRIVATE_TARGETS_JSON  - JSON array of private targets, e.g.
+#     [{"id":"paperless","url":"https://…/__wakeup/status","kind":"paperless"}]
